@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>האתר של יפית</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background-color: #f4f4f9; }
+    header { background-color: #6c63ff; color: white; padding: 20px; text-align: center; }
+    nav { display: flex; justify-content: center; background-color: #4a47a3; }
+    nav a { color: white; padding: 15px 20px; text-decoration: none; }
+    nav a:hover { background-color: #3a3790; }
+    section { padding: 20px; max-width: 800px; margin: auto; }
+    footer { text-align: center; padding: 10px; background-color: #6c63ff; color: white; }
+    .item { margin: 5px 0; padding: 5px; background-color: #e2e2ff; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>ברוכים הבאים לאתר שלי</h1>
+</header>
+
+<nav>
+  <a href="#home">בית</a>
+  <a href="#about">אודות</a>
+  <a href="#contact">צור קשר</a>
+</nav>
+
+<section id="home">
+  <h2>בית</h2>
+  <p>כאן אני מציגה תוכן שמתקבל מהפרומיסים והלולאות:</p>
+  <div id="promise-output"></div>
+</section>
+
+<section id="about">
+  <h2>אודות</h2>
+  <p>אני לומדת JavaScript, ואני רוצה להראות איך אפשר להשתמש בפרומיסים, פונקציות ולולאות מורכבות.</p>
+</section>
+
+<section id="contact">
+  <h2>צור קשר</h2>
+  <p>כתבו לי: <a href="mailto:yafit@example.com">yafit@example.com</a></p>
+</section>
+
+<footer>
+  &copy; 2025 יפית יפה דהן
+</footer>
+
+<script>
+  // פונקציה שמדמה בקשת מידע מהשרת (Promise)
+  function fetchData(itemNumber) {
+    return new Promise((resolve, reject) => {
+      setTimeout(() => {
+        if (itemNumber % 5 !== 0) { // לדוגמא, כל 5 לא מצליח
+          resolve(`פריט ${itemNumber} הושג בהצלחה!`);
+        } else {
+          reject(`פריט ${itemNumber} נכשל`);
+        }
+      }, 300);
+    });
+  }
+
+  // פונקציה אסינכרונית שמריצה לולאות מורכבות ומציגה תוצאות
+  async function generateItems() {
+    const outputDiv = document.getElementById('promise-output');
+    for (let i = 1; i <= 3; i++) { // לולאה חיצונית
+      const innerList = document.createElement('ul');
+      for (let j = 1; j <= 5; j++) { // לולאה פנימית
+        try {
+          const result = await fetchData(i * j);
+          const li = document.createElement('li');
+          li.textContent = result;
+          li.classList.add('item');
+          innerList.appendChild(li);
+        } catch (error) {
+          const li = document.createElement('li');
+          li.textContent = error;
+          li.style.color = 'red';
+          innerList.appendChild(li);
+        }
+      }
+      outputDiv.appendChild(innerList);
+    }
+  }
+
+  // פונקציה נוספת שממיינת מספרים אקראיים
+  function sortRandomNumbers() {
+    const numbers = [];
+    for (let i = 0; i < 10; i++) {
+      numbers.push(Math.floor(Math.random() * 100));
+    }
+    numbers.sort((a, b) => a - b);
+    return numbers;
+  }
+
+  // הרצת כל הפונקציות
+  generateItems().then(() => {
+    const outputDiv = document.getElementById('promise-output');
+    const numbersDiv = document.createElement('div');
+    numbersDiv.innerHTML = `<h3>מספרים אקראיים מסודרים: ${sortRandomNumbers().join(', ')}</h3>`;
+    outputDiv.appendChild(numbersDiv);
+  });
+</script>
+
+</body>
+</html>
